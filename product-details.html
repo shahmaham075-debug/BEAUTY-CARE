@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Simplon's Beauty Care</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">SIMPLON'S <span>BEAUTY</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="products.html">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cart.html">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="cart-count" class="cart-badge" style="display: none;">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Details Section -->
+    <div class="container section-padding">
+        <div id="product-content" class="row">
+            <!-- Content will be loaded here -->
+            <div class="col-12 text-center">
+                <p>Loading product details...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4>Simplon's Beauty</h4>
+                    <p>Your one-stop shop for all things beauty. Serving you with quality and elegance since 1985.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> 123 Beauty Lane, City Center</li>
+                        <li><i class="fas fa-phone me-2"></i> +1 234 567 8900</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@simplonsbeauty.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12 text-center">
+                    <p class="mb-0">&copy; 2023 Simplon's Beauty Care Centre. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id'));
+            const product = products.find(p => p.id === productId);
+
+            const container = document.getElementById('product-content');
+
+            if (!product) {
+                container.innerHTML = `
+                    <div class="col-12 text-center">
+                        <h3>Product not found</h3>
+                        <a href="products.html" class="btn btn-custom mt-3">Back to Products</a>
+                    </div>
+                `;
+                return;
+            }
+
+            // Generate thumbnails HTML
+            let thumbnailsHtml = '';
+            if (product.gallery && product.gallery.length > 0) {
+                thumbnailsHtml = product.gallery.map((img, index) => `
+                    <div class="col-3">
+                        <img src="${img}" class="img-fluid rounded cursor-pointer border ${index === 0 ? 'border-primary' : ''}" 
+                             onclick="changeMainImage('${img}', this)" 
+                             style="cursor: pointer; height: 80px; object-fit: cover; width: 100%;">
+                    </div>
+                `).join('');
+            }
+
+            container.innerHTML = `
+                <div class="col-md-6 mb-4">
+                    <div class="card border-0">
+                        <img id="main-image" src="${product.image}" class="img-fluid rounded shadow-sm mb-3" alt="${product.name}" style="width: 100%; height: 500px; object-fit: cover;">
+                        <div class="row g-2">
+                            ${thumbnailsHtml}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="ps-lg-4">
+                        <span class="badge bg-secondary mb-2 text-uppercase">${product.category}</span>
+                        <h1 class="display-5 fw-bold mb-3">${product.name}</h1>
+                        <h3 class="text-primary mb-4">${formatCurrency(product.price)}</h3>
+                        
+                        <p class="lead mb-4">${product.description || 'No description available.'}</p>
+                        
+                        <div class="d-flex align-items-center mb-4">
+                            <button class="btn btn-custom btn-lg px-5 me-3" onclick="addToCartById(${product.id})">
+                                <i class="fas fa-shopping-cart me-2"></i> Add to Cart
+                            </button>
+                        </div>
+                        
+                        <div class="accordion" id="productInfo">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#details">
+                                        Product Details
+                                    </button>
+                                </h2>
+                                <div id="details" class="accordion-collapse collapse show" data-bs-parent="#productInfo">
+                                    <div class="accordion-body">
+                                        High quality ${product.category} product. Sourced from premium ingredients.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#shipping">
+                                        Shipping & Returns
+                                    </button>
+                                </h2>
+                                <div id="shipping" class="accordion-collapse collapse" data-bs-parent="#productInfo">
+                                    <div class="accordion-body">
+                                        Free shipping on orders over $50. Returns accepted within 30 days.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        function changeMainImage(src, thumb) {
+            document.getElementById('main-image').src = src;
+            // Update active border
+            document.querySelectorAll('.cursor-pointer').forEach(el => el.classList.remove('border-primary'));
+            thumb.classList.add('border-primary');
+        }
+    </script>
+</body>
+
+</html>

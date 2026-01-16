@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simplon's Beauty Care Centre</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">GLOWZI <span>BEAUTY</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cart.html">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="cart-count" class="cart-badge" style="display: none;">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Carousel -->
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true"
+                aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active hero-slide"
+                style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1596462502278-27bfdd403348?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');">
+                <div class="container h-100 d-flex align-items-center justify-content-center text-center">
+                    <div class="hero-content text-white">
+                        <h1 class="display-3 fw-bold mb-4">Beauty & Elegance Since 1985</h1>
+                        <p class="lead mb-4">Discover our premium range of cosmetics and accessories.</p>
+                        <a href="products.html" class="btn btn-custom btn-lg">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item hero-slide"
+                style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1522337660859-02fbefca4702?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');">
+                <div class="container h-100 d-flex align-items-center justify-content-center text-center">
+                    <div class="hero-content text-white">
+                        <h1 class="display-3 fw-bold mb-4">Bridal Collections</h1>
+                        <p class="lead mb-4">Make your special day unforgettable with our wedding kits.</p>
+                        <a href="products.html" class="btn btn-custom btn-lg">View Collection</a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item hero-slide"
+                style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');">
+                <div class="container h-100 d-flex align-items-center justify-content-center text-center">
+                    <div class="hero-content text-white">
+                        <h1 class="display-3 fw-bold mb-4">Natural Skincare</h1>
+                        <p class="lead mb-4">Nourish your skin with our organic serums and creams.</p>
+                        <a href="products.html" class="btn btn-custom btn-lg">Explore Skincare</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <!-- Why Choose Us -->
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose Simplon's</h2>
+                <p>Dedicated to quality and service for over 35 years.</p>
+            </div>
+            <div class="row text-center">
+                <div class="col-md-4 mb-4">
+                    <i class="fas fa-gem fa-3x mb-3" style="color: var(--primary-color);"></i>
+                    <h4>Premium Quality</h4>
+                    <p>We source only the finest ingredients and materials for our products.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <i class="fas fa-heart fa-3x mb-3" style="color: var(--primary-color);"></i>
+                    <h4>Customer Care</h4>
+                    <p>Our customers are our priority. We strive to provide the best service possible.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <i class="fas fa-map-marker-alt fa-3x mb-3" style="color: var(--primary-color);"></i>
+                    <h4>Wide Presence</h4>
+                    <p>Visit us at our multiple locations across the city and beyond.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Selling Items -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Best Selling Items</h2>
+                <p>Our customers' most loved products.</p>
+            </div>
+            <div class="row">
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="card product-card h-100">
+                        <a href="product-details.html?id=4" class="text-decoration-none text-dark">
+                            <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=600&auto=format&fit=crop"
+                                class="card-img-top product-img" alt="Glow Serum">
+                            <div class="card-body product-body">
+                                <h5 class="card-title">Glow Serum</h5>
+                                <p class="product-price">$45.00</p>
+                            </div>
+                        </a>
+                        <div class="card-footer bg-white border-0 text-center pb-3">
+                            <button class="btn btn-custom btn-sm" onclick="addToCartById(4)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="card product-card h-100">
+                        <a href="product-details.html?id=6" class="text-decoration-none text-dark">
+                            <img src="./assets/makeup1.png"
+                                class="card-img-top product-img" alt="Matte Lipstick">
+                            <div class="card-body product-body">
+                                <h5 class="card-title">Matte Lipstick</h5>
+                                <p class="product-price">$18.00</p>
+                            </div>
+                        </a>
+                        <div class="card-footer bg-white border-0 text-center pb-3">
+                            <button class="btn btn-custom btn-sm" onclick="addToCartById(6)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="card product-card h-100">
+                        <a href="product-details.html?id=2" class="text-decoration-none text-dark">
+                            <img src="https://images.unsplash.com/photo-1526947425960-945c6e72858f?q=80&w=600&auto=format&fit=crop"
+                                class="card-img-top product-img" alt="Silk Conditioner">
+                            <div class="card-body product-body">
+                                <h5 class="card-title">Silk Conditioner</h5>
+                                <p class="product-price">$28.00</p>
+                            </div>
+                        </a>
+                        <div class="card-footer bg-white border-0 text-center pb-3">
+                            <button class="btn btn-custom btn-sm" onclick="addToCartById(2)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="card product-card h-100">
+                        <a href="product-details.html?id=10" class="text-decoration-none text-dark">
+                            <img src="./assets/pic.jpg"
+                                class="card-img-top product-img" alt="Gold Necklace">
+                            <div class="card-body product-body">
+                                <h5 class="card-title">Gold Necklace</h5>
+                                <p class="product-price">$85.00</p>
+                            </div>
+                        </a>
+                        <div class="card-footer bg-white border-0 text-center pb-3">
+                            <button class="btn btn-custom btn-sm" onclick="addToCartById(10)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Winter Sale Banner -->
+    <section class="py-5 text-white"
+        style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80'); background-size: cover; background-position: center; background-attachment: fixed;">
+        <div class="container text-center">
+            <h2 class="display-4 font-weight-bold mb-4">Winter Sale is Here!</h2>
+            <p class="lead mb-4">Get up to 50% off on selected winter skincare and makeup essentials.</p>
+            <a href="products.html" class="btn btn-custom btn-lg">Shop Sale</a>
+        </div>
+    </section>
+
+    <!-- Featured Collections -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Collections</h2>
+                <p>Explore our wide range of categories.</p>
+            </div>
+            <div class="row">
+                <!-- Row 1 -->
+                <div class="col-md-4 mb-4">
+                    <div class="card product-card h-100">
+                        <img src="./assets/makeup2.png"
+                            class="card-img-top product-img" alt="Cosmetics">
+                        <div class="card-body product-body">
+                            <h5 class="card-title">Makeup</h5>
+                            <p>Enhance your look with our premium makeup kits.</p>
+                            <a href="products.html" class="btn btn-outline-dark btn-sm">View More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card product-card h-100">
+                        <img src="./assets/skin5.webp"
+                            class="card-img-top product-img" alt="Skincare">
+                        <div class="card-body product-body">
+                            <h5 class="card-title">Skincare</h5>
+                            <p>Nourish your skin with our organic serums.</p>
+                            <a href="products.html" class="btn btn-outline-dark btn-sm">View More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card product-card h-100">
+                        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=600&auto=format&fit=crop"
+                            class="card-img-top product-img" alt="Jewelry">
+                        <div class="card-body product-body">
+                            <h5 class="card-title">Jewelry</h5>
+                            <p>Complete your look with our elegant accessories.</p>
+                            <a href="products.html" class="btn btn-outline-dark btn-sm">View More</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Row 2 -->
+                <div class="col-md-4 mb-4">
+                    <div class="card product-card h-100">
+                        <img src="./assets/Nails 1.webp"
+                            class="card-img-top product-img" alt="Wedding Kits">
+                        <div class="card-body product-body">
+                            <h5 class="card-title">Wedding Kits</h5>
+                            <p>Special collections for your big day.</p>
+                            <a href="products.html" class="btn btn-outline-dark btn-sm">View More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card product-card h-100">
+                        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=600&auto=format&fit=crop"
+                            class="card-img-top product-img" alt="Nails">
+                        <div class="card-body product-body">
+                            <h5 class="card-title">Nail Art</h5>
+                            <p>Express yourself with our vibrant nail colors.</p>
+                            <a href="products.html" class="btn btn-outline-dark btn-sm">View More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card product-card h-100">
+                        <img src="./assets/hair3.webp"
+                            class="card-img-top product-img" alt="Hair Care">
+                        <div class="card-body product-body">
+                            <h5 class="card-title">Hair Care</h5>
+                            <p>Professional care for healthy, shiny hair.</p>
+                            <a href="products.html" class="btn btn-outline-dark btn-sm">View More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4>Simplon's Beauty</h4>
+                    <p>Your one-stop shop for all things beauty. Serving you with quality and elegance since 1985.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> 123 Beauty Lane, City Center</li>
+                        <li><i class="fas fa-phone me-2"></i> +1 234 567 8900</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@simplonsbeauty.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12 text-center">
+                    <p class="mb-0">&copy; 2023 Simplon's Beauty Care Centre. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
